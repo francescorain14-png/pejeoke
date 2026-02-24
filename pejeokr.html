@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quiz Olahraga</title>
+<style>
+body{
+    font-family: Arial;
+    background:#111;
+    color:white;
+    padding:20px;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#1e1e1e;
+    padding:20px;
+    border-radius:15px;
+}
+button{
+    margin-top:15px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>🏆 QUIZ OLAHRAGA</h2>
+<form id="quizForm">
+<div id="questions"></div>
+<br>
+<button type="button" onclick="submitQuiz()">Kumpulkan</button>
+<h3 id="result"></h3>
+</form>
+</div>
+
+<script>
+const questions = [
+{q:"1. Basket pertama kali memakai?",a:["Ring besi","Keranjang persik","Jaring plastik","Ember"],c:1},
+{q:"2. Basket mulai berkembang di Indonesia sekitar tahun?",a:["1920","1930","1945","1950"],c:1},
+{q:"3. Overhead pass dilakukan dari?",a:["Bawah","Dada","Atas kepala","Lantai"],c:2},
+{q:"4. Double dribble adalah?",a:["Dribble cepat","Menggiring lagi setelah berhenti","Mengoper 2x","Melompat 2x"],c:1},
+{q:"5. Foul berarti?",a:["Poin tambahan","Kontak berlebihan","Servis ulang","Time out"],c:1},
+{q:"6. Voli masuk Indonesia sekitar tahun?",a:["1895","1900","1928","1935"],c:2},
+{q:"7. Servis bawah dilakukan dengan posisi bola?",a:["Di atas kepala","Dipukul dari bawah","Dilempar","Dipantul"],c:1},
+{q:"8. Passing atas biasanya untuk?",a:["Blok","Smash","Mengumpan","Servis"],c:2},
+{q:"9. Smash voli bertujuan untuk?",a:["Bertahan","Mengulur waktu","Mendapat poin","Mengoper"],c:2},
+{q:"10. Block dilakukan di area?",a:["Belakang","Samping","Atas net","Luar lapangan"],c:2},
+{q:"11. Badminton berkembang di negara?",a:["India & Inggris","Indonesia & Jepang","China & Korea","Amerika & Brazil"],c:0},
+{q:"12. Drive dalam badminton adalah pukulan?",a:["Tinggi","Mendatar cepat","Pelan","Lambat"],c:1},
+{q:"13. Drop shot jatuh di area?",a:["Belakang","Samping","Dekat net","Luar"],c:2},
+{q:"14. Netting dilakukan di?",a:["Belakang","Dekat net","Tengah","Samping"],c:1},
+{q:"15. Rally point artinya?",a:["Hitung waktu","Setiap reli dapat poin","Bonus poin","Hitung babak"],c:1},
+{q:"16. Quarter dalam basket berjumlah?",a:["2","3","4","5"],c:2},
+{q:"17. Back court violation terjadi saat?",a:["Bola keluar","Kembali ke daerah sendiri","Foul","Timeout"],c:1},
+{q:"18. Passing dalam basket bertujuan untuk?",a:["Menahan bola","Kerja sama tim","Time out","Menggiring"],c:1},
+{q:"19. Jumlah sentuhan maksimal voli?",a:["1","2","3","4"],c:2},
+{q:"20. Sistem set badminton disebut?",a:["Best of two","Best of three","Best of five","Single set"],c:1},
+{q:"21. Lay up dilakukan dari jarak?",a:["Jauh","Dekat ring","Tengah","Luar garis"],c:1},
+{q:"22. Smash badminton arahnya?",a:["Ke atas","Menukik tajam","Ke belakang","Melayang"],c:1},
+{q:"23. Jump serve dilakukan dengan?",a:["Diam","Melompat","Duduk","Berlari"],c:1},
+{q:"24. Footwork berfungsi untuk?",a:["Lompat tinggi","Gerak cepat & seimbang","Servis keras","Blok"],c:1},
+{q:"25. Pemain voli satu tim berjumlah?",a:["5","6","7","4"],c:1},
+{q:"26. Dribbling memakai berapa tangan?",a:["Dua","Satu","Kaki","Kepala"],c:1},
+{q:"27. Bounce pass dipantulkan ke?",a:["Udara","Lantai","Ring","Net"],c:1},
+{q:"28. Foul dalam basket bisa menghasilkan?",a:["Free throw","Out","Smash","Servis"],c:0},
+{q:"29. Badminton dimainkan maksimal berapa set?",a:["1","2","3","4"],c:2},
+{q:"30. Poin badminton satu set sampai?",a:["25","21","30","15"],c:1}
+];
+
+const container = document.getElementById("questions");
+
+questions.forEach((item,i)=>{
+    let div=document.createElement("div");
+    div.innerHTML="<p>"+item.q+"</p>";
+    item.a.forEach((choice,index)=>{
+        div.innerHTML+=`<input type="radio" name="q${i}" value="${index}"> ${choice}<br>`;
+    });
+    container.appendChild(div);
+});
+
+function submitQuiz(){
+    let score=0;
+    questions.forEach((item,i)=>{
+        let answer=document.querySelector(`input[name="q${i}"]:checked`);
+        if(answer && parseInt(answer.value)===item.c){
+            score++;
+        }
+    });
+    document.getElementById("result").innerText="Skor kamu: "+score+"/30";
+}
+</script>
+
+</body>
+</html>
